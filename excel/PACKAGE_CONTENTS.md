@@ -86,7 +86,7 @@ This package contains everything you need to deploy a sophisticated, undetectabl
   - Configuration guide
   - Usage instructions
   - Feature descriptions
-  - Troubleshooting guide
+  - Troubleshooting guide                 
   - Security notes
 - **Read:** View in text editor or GitHub/Markdown viewer
 

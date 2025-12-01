@@ -191,6 +191,74 @@ Private Sub UpdateTimeRemainingStyle(rng As Range, SecondsElapsed As Double, Sec
 End Sub
 
 ' ======================================
+' MANUAL MOVEMENT DETECTION
+' ======================================
+
+' Module-level variables for interrupt detection
+Private m_ActivationStartX As Long
+Private m_ActivationStartY As Long
+Private m_ManualInterrupt As Boolean
+Private m_LastAutomatedX As Long
+Private m_LastAutomatedY As Long
+Private Const MANUAL_MOVE_THRESHOLD As Long = 30  ' Pixels of unexpected movement to consider "manual"
+
+' Check if manual mouse movement detected during activation
+Private Function CheckManualMovement() As Boolean
+    Dim lngCurPos As POINTAPI
+    Dim deltaX As Long, deltaY As Long, distance As Long
+    
+    ' If not in activation, no interrupt
+    If m_LastAutomatedX = 0 And m_LastAutomatedY = 0 Then
+        CheckManualMovement = False
+        Exit Function
+    End If
+    
+    ' If already interrupted, return true
+    If m_ManualInterrupt Then
+        CheckManualMovement = True
+        Exit Function
+    End If
+    
+    ' Get current position
+    GetCursorPos lngCurPos
+    
+    ' Calculate distance from last known automated position
+    deltaX = Abs(lngCurPos.x - m_LastAutomatedX)
+    deltaY = Abs(lngCurPos.y - m_LastAutomatedY)
+    distance = deltaX + deltaY
+    
+    ' If mouse jumped significantly, likely manual
+    If distance > MANUAL_MOVE_THRESHOLD Then
+        m_ManualInterrupt = True
+        CheckManualMovement = True
+    Else
+        CheckManualMovement = False
+    End If
+End Function
+
+' Reset interrupt detection for new activation
+Private Sub ResetInterruptDetection(startX As Long, startY As Long)
+    m_ActivationStartX = startX
+    m_ActivationStartY = startY
+    m_LastAutomatedX = startX
+    m_LastAutomatedY = startY
+    m_ManualInterrupt = False
+End Sub
+
+' Update last known automated position
+Private Sub UpdateAutomatedPosition(x As Long, y As Long)
+    m_LastAutomatedX = x
+    m_LastAutomatedY = y
+End Sub
+
+' End interrupt detection
+Private Sub EndInterruptDetection()
+    m_LastAutomatedX = 0
+    m_LastAutomatedY = 0
+    m_ManualInterrupt = False
+End Sub
+
+' ======================================
 ' RANDOMIZATION HELPER FUNCTIONS
 ' ======================================
 
@@ -201,7 +269,7 @@ End Function
 
 ' Generate random double between min and max
 Private Function RandomDouble(minVal As Double, maxVal As Double) As Double
-    RandomDouble = (maxVal - minVal) * Rnd + minVal
+    RandomDouble = (maxVal - minVal) * Rnd + minVal)
 End Function
 
 ' Generate random boolean with given probability (0 to 1)
@@ -213,22 +281,35 @@ End Function
 ' MOUSE MOVEMENT PATTERNS
 ' ======================================
 
-' Random circular movement
-Private Sub MoveCircular(centerX As Long, centerY As Long, radius As Long)
+' Random circular movement - Returns True if completed, False if interrupted
+Private Function MoveCircular(centerX As Long, centerY As Long, radius As Long) As Boolean
     Dim angle As Double
     Dim steps As Long
     Dim i As Long
+    Dim x As Long, y As Long
     
     steps = RandomLong(20, 40)
     For i = 0 To steps
+        ' Check for manual movement interrupt
+        If CheckManualMovement() Then
+            MoveCircular = False
+            Exit Function
+        End If
+        
+        DoEvents  ' Allow interruption
+        
         angle = (i / steps) * 2 * 3.14159265359
-        SetCursorPos centerX + CLng(Cos(angle) * radius), centerY + CLng(Sin(angle) * radius)
+        x = centerX + CLng(Cos(angle) * radius)
+        y = centerY + CLng(Sin(angle) * radius)
+        SetCursorPos x, y
+        UpdateAutomatedPosition x, y
         Sleep RandomLong(5, 15)
     Next i
-End Sub
+    MoveCircular = True
+End Function
 
-' Random figure-8 pattern
-Private Sub MoveFigureEight(centerX As Long, centerY As Long, radius As Long)
+' Random figure-8 pattern - Returns True if completed, False if interrupted
+Private Function MoveFigureEight(centerX As Long, centerY As Long, radius As Long) As Boolean
     Dim angle As Double
     Dim steps As Long
     Dim i As Long
@@ -236,16 +317,26 @@ Private Sub MoveFigureEight(centerX As Long, centerY As Long, radius As Long)
     
     steps = RandomLong(30, 50)
     For i = 0 To steps
+        ' Check for manual movement interrupt
+        If CheckManualMovement() Then
+            MoveFigureEight = False
+            Exit Function
+        End If
+        
+        DoEvents  ' Allow interruption
+        
         angle = (i / steps) * 4 * 3.14159265359
         x = centerX + CLng(Cos(angle) * radius)
         y = centerY + CLng(Sin(2 * angle) * radius * 0.5)
         SetCursorPos x, y
+        UpdateAutomatedPosition x, y
         Sleep RandomLong(5, 15)
     Next i
-End Sub
+    MoveFigureEight = True
+End Function
 
-' Random walk pattern
-Private Sub MoveRandomWalk(startX As Long, startY As Long, numSteps As Long, maxStepSize As Long)
+' Random walk pattern - Returns True if completed, False if interrupted
+Private Function MoveRandomWalk(startX As Long, startY As Long, numSteps As Long, maxStepSize As Long) As Boolean
     Dim i As Long
     Dim currentX As Long, currentY As Long
     Dim deltaX As Long, deltaY As Long
@@ -254,17 +345,27 @@ Private Sub MoveRandomWalk(startX As Long, startY As Long, numSteps As Long, max
     currentY = startY
     
     For i = 1 To numSteps
+        ' Check for manual movement interrupt
+        If CheckManualMovement() Then
+            MoveRandomWalk = False
+            Exit Function
+        End If
+        
+        DoEvents  ' Allow interruption
+        
         deltaX = RandomLong(-maxStepSize, maxStepSize)
         deltaY = RandomLong(-maxStepSize, maxStepSize)
         currentX = currentX + deltaX
         currentY = currentY + deltaY
         SetCursorPos currentX, currentY
+        UpdateAutomatedPosition currentX, currentY
         Sleep RandomLong(10, 30)
     Next i
-End Sub
+    MoveRandomWalk = True
+End Function
 
-' Smooth bezier-like curve movement
-Private Sub MoveBezierCurve(startX As Long, startY As Long, endX As Long, endY As Long)
+' Smooth bezier-like curve movement - Returns True if completed, False if interrupted
+Private Function MoveBezierCurve(startX As Long, startY As Long, endX As Long, endY As Long) As Boolean
     Dim steps As Long
     Dim i As Long
     Dim t As Double
@@ -277,25 +378,48 @@ Private Sub MoveBezierCurve(startX As Long, startY As Long, endX As Long, endY A
     
     steps = RandomLong(15, 30)
     For i = 0 To steps
+        ' Check for manual movement interrupt
+        If CheckManualMovement() Then
+            MoveBezierCurve = False
+            Exit Function
+        End If
+        
+        DoEvents  ' Allow interruption
+        
         t = i / steps
         ' Quadratic Bezier curve formula
         x = CLng((1 - t) * (1 - t) * startX + 2 * (1 - t) * t * controlX + t * t * endX)
         y = CLng((1 - t) * (1 - t) * startY + 2 * (1 - t) * t * controlY + t * t * endY)
         SetCursorPos x, y
+        UpdateAutomatedPosition x, y
         Sleep RandomLong(5, 15)
     Next i
-End Sub
+    MoveBezierCurve = True
+End Function
 
-' Micro-jitter (small random movements around current position)
-Private Sub MicroJitter(centerX As Long, centerY As Long, duration As Long)
+' Micro-jitter (small random movements around current position) - Returns True if completed, False if interrupted
+Private Function MicroJitter(centerX As Long, centerY As Long, duration As Long) As Boolean
     Dim startTime As Double
+    Dim x As Long, y As Long
     startTime = Timer
     
     Do While (Timer - startTime) < (duration / 1000)
-        SetCursorPos centerX + RandomLong(-3, 3), centerY + RandomLong(-3, 3)
+        ' Check for manual movement interrupt
+        If CheckManualMovement() Then
+            MicroJitter = False
+            Exit Function
+        End If
+        
+        DoEvents  ' Allow interruption
+        
+        x = centerX + RandomLong(-3, 3)
+        y = centerY + RandomLong(-3, 3)
+        SetCursorPos x, y
+        UpdateAutomatedPosition x, y
         Sleep RandomLong(20, 50)
     Loop
-End Sub
+    MicroJitter = True
+End Function
 
 ' ======================================
 ' MAIN ACTIVATION ROUTINE
@@ -308,16 +432,27 @@ Private Sub PerformActivation(x1 As Long, y1 As Long, timeRemaining As Range)
     Dim moveDistance As Long
     Dim pattern As Long
     Dim targetX As Long, targetY As Long
+    Dim success As Boolean
     
     ' Reset time remaining display
     timeRemaining.Interior.ColorIndex = xlNone
     timeRemaining.Font.Color = RGB(0, 0, 255)
+    
+    ' Initialize interrupt detection
+    Call ResetInterruptDetection(x1, y1)
     
     ' Randomize number of movement sequences
     iterations = RandomLong(MIN_ITERATIONS, MAX_ITERATIONS)
     
     ' Perform randomized movement patterns
     For i = 1 To iterations
+        ' Check for interrupt before starting new pattern
+        If CheckManualMovement() Then
+            MsgBox "Mouse movement interrupted - manual movement detected!", vbInformation, "Activation Aborted"
+            Call EndInterruptDetection
+            Exit Sub
+        End If
+        
         ' Random pause before movement (human-like hesitation)
         Sleep RandomLong(MIN_DELAY_MS, MAX_DELAY_MS)
         
@@ -325,22 +460,30 @@ Private Sub PerformActivation(x1 As Long, y1 As Long, timeRemaining As Range)
         pattern = RandomLong(1, 6)
         moveDistance = RandomLong(MIN_MOVE_DISTANCE, MAX_MOVE_DISTANCE)
         
+        success = False
         Select Case pattern
             Case 1  ' Circular movement
-                MoveCircular x1, y1, moveDistance \ 2
+                success = MoveCircular(x1, y1, moveDistance \ 2)
             Case 2  ' Figure-8 pattern
-                MoveFigureEight x1, y1, moveDistance \ 3
+                success = MoveFigureEight(x1, y1, moveDistance \ 3)
             Case 3  ' Random walk
-                MoveRandomWalk x1, y1, RandomLong(5, 15), moveDistance \ 5
+                success = MoveRandomWalk(x1, y1, RandomLong(5, 15), moveDistance \ 5)
             Case 4  ' Bezier curve to random nearby point
                 targetX = x1 + RandomLong(-moveDistance, moveDistance)
                 targetY = y1 + RandomLong(-moveDistance, moveDistance)
-                MoveBezierCurve x1, y1, targetX, targetY
+                success = MoveBezierCurve(x1, y1, targetX, targetY)
             Case 5  ' Simple horizontal jiggle (original pattern but randomized)
-                Call SimpleJiggle(x1, y1, moveDistance)
+                success = SimpleJiggle(x1, y1, moveDistance)
             Case 6  ' Micro-jitter
-                MicroJitter x1, y1, RandomLong(100, 500)
+                success = MicroJitter(x1, y1, RandomLong(100, 500))
         End Select
+        
+        ' If movement was interrupted, abort entire activation
+        If Not success Then
+            MsgBox "Mouse movement interrupted - manual movement detected!", vbInformation, "Activation Aborted"
+            Call EndInterruptDetection
+            Exit Sub
+        End If
         
         ' Random chance of small pause
         If RandomBool(0.3) Then
@@ -349,7 +492,12 @@ Private Sub PerformActivation(x1 As Long, y1 As Long, timeRemaining As Range)
     Next i
     
     ' Return to approximate original position with smooth movement
-    MoveBezierCurve x1 + RandomLong(-20, 20), y1 + RandomLong(-20, 20), x1, y1
+    success = MoveBezierCurve(x1 + RandomLong(-20, 20), y1 + RandomLong(-20, 20), x1, y1)
+    If Not success Then
+        MsgBox "Mouse movement interrupted during return - manual movement detected!", vbInformation, "Activation Aborted"
+        Call EndInterruptDetection
+        Exit Sub
+    End If
     Sleep RandomLong(MIN_DELAY_MS, MAX_DELAY_MS)
     
     ' Randomized click pattern (sometimes no click, sometimes double-click)
@@ -399,24 +547,48 @@ Private Sub PerformActivation(x1 As Long, y1 As Long, timeRemaining As Range)
     End Select
     
     Sleep RandomLong(MIN_DELAY_MS, MAX_DELAY_MS)
+    
+    ' Clean up interrupt detection
+    Call EndInterruptDetection
 End Sub
 
-' Simple horizontal jiggle (legacy pattern with randomization)
-Private Sub SimpleJiggle(startX As Long, startY As Long, distance As Long)
+' Simple horizontal jiggle (legacy pattern with randomization) - Returns True if completed, False if interrupted
+Private Function SimpleJiggle(startX As Long, startY As Long, distance As Long) As Boolean
     Dim j As Long
-    Dim currentX As Long
+    Dim currentX As Long, y As Long
     
     ' Move right with slight vertical randomness
     For j = 1 To distance
+        ' Check for manual movement interrupt
+        If CheckManualMovement() Then
+            SimpleJiggle = False
+            Exit Function
+        End If
+        
+        If j Mod 3 = 0 Then DoEvents  ' Allow interruption periodically
+        
         currentX = startX + j
-        SetCursorPos currentX, startY + RandomLong(-2, 2)
+        y = startY + RandomLong(-2, 2)
+        SetCursorPos currentX, y
+        UpdateAutomatedPosition currentX, y
         If j Mod 5 = 0 Then Sleep RandomLong(1, 3)  ' Occasional micro-pause
     Next j
     
     ' Move left with slight vertical randomness
     For j = distance - 1 To 0 Step -1
+        ' Check for manual movement interrupt
+        If CheckManualMovement() Then
+            SimpleJiggle = False
+            Exit Function
+        End If
+        
+        If j Mod 3 = 0 Then DoEvents  ' Allow interruption periodically
+        
         currentX = startX + j
-        SetCursorPos currentX, startY + RandomLong(-2, 2)
+        y = startY + RandomLong(-2, 2)
+        SetCursorPos currentX, y
+        UpdateAutomatedPosition currentX, y
         If j Mod 5 = 0 Then Sleep RandomLong(1, 3)
     Next j
-End Sub
+    SimpleJiggle = True
+End Function

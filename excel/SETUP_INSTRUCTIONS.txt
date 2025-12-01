@@ -1,0 +1,78 @@
+================================================================================
+  MOUSE JIGGLER - QUICK SETUP GUIDE
+================================================================================
+
+FASTEST SETUP (5 minutes):
+--------------------------
+
+1. OPEN EXCEL
+   - Create new blank workbook
+
+2. OPEN VBA EDITOR
+   - Press: Alt + F11
+
+3. IMPORT THE MODULE
+   - Menu: File → Import File
+   - Select: MouseJiggler.bas
+   - Click: Open
+
+4. SAVE THE WORKBOOK
+   - Press: Alt + F11 (return to Excel)
+   - Press: Ctrl + S or File → Save As
+   - File name: MouseJiggler.xlsm
+   - Save as type: Excel Macro-Enabled Workbook (*.xlsm)
+   - Click: Save
+
+5. RUN IT
+   - Press: Alt + F8 (Macro dialog)
+   - Select: MouseMove
+   - Click: Run
+
+6. CONFIGURE (Optional)
+   - Edit cell B7 to set activation time (default is 12:01 AM = ~12 hours)
+   - Recommended: 00:05:00 for 5 minutes
+   - Format must be: hh:mm:ss
+
+DONE! The script is now running and monitoring mouse activity.
+
+================================================================================
+
+TO STOP:
+--------
+Press Esc key multiple times (may take a few seconds)
+OR
+Press Ctrl + Break
+OR
+Close Excel
+
+TO START AGAIN:
+--------------
+Open MouseJiggler.xlsm → Press Alt+F8 → Select MouseMove → Run
+
+================================================================================
+
+WHAT IT DOES:
+-------------
+- Monitors your mouse cursor position
+- If mouse doesn't move for your set time, it activates
+- Performs randomized mouse movements (looks human)
+- Optionally clicks and presses keys
+- Returns cursor to original position
+- Resets timer and waits again
+
+SHEET1 DISPLAY SHOWS:
+---------------------
+- Current cursor position (X, Y)
+- Time elapsed since last movement
+- Time remaining until activation
+- Number of times activated
+- Total runtime
+
+================================================================================
+
+NEED HELP?
+----------
+See README.md for detailed instructions and troubleshooting
+
+================================================================================
+

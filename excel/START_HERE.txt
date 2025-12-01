@@ -1,0 +1,223 @@
+================================================================================
+                        MOUSE JIGGLER v2.0
+      Randomized, Undetectable Mouse Movement (Windows & macOS)
+================================================================================
+
+                         🎉 WELCOME! 🎉
+
+You have successfully downloaded the Mouse Jiggler package!
+
+PLATFORM SUPPORT:
+  • Windows: Full VBA/Excel version (recommended)
+  • macOS: Python & AppleScript versions available
+
+================================================================================
+
+                    📖 WHAT TO READ FIRST
+
+Choose based on your experience level:
+
+  ► BEGINNER / FIRST TIME USER:
+    Read: INSTALLATION_CHECKLIST.md
+    → Step-by-step guide with checkboxes
+    → Ensures nothing is missed
+    → ~15 minutes to complete
+
+  ► EXPERIENCED / JUST WANT TO GET GOING:
+    Read: SETUP_INSTRUCTIONS.txt  
+    → Quick 5-step process
+    → Plain text, easy to follow
+    → ~5 minutes to complete
+
+  ► WANT ALL THE DETAILS:
+    Read: README.md
+    → Complete documentation
+    → Configuration options
+    → Troubleshooting guide
+    → Feature explanations
+
+  ► WANT TO UNDERSTAND THE PACKAGE:
+    Read: PACKAGE_CONTENTS.md
+    → Overview of all files
+    → How it works
+    → System requirements
+
+================================================================================
+
+                    🚀 ULTRA-QUICK START
+
+                    === WINDOWS ===
+
+1. Open Excel (new blank workbook)
+2. Press Alt + F11 (opens VBA editor)
+3. File → Import File → select "MouseJiggler.bas"
+4. Press Alt + F11 (back to Excel)  
+5. Press Ctrl + S → Save as "MouseJiggler.xlsm" (macro-enabled!)
+6. Press Alt + F8 → Select "MouseMove" → Click "Run"
+
+✅ DONE! The script is now running.
+
+                    === macOS ===
+
+OPTION 1: Python (Recommended)
+1. Open Terminal
+2. Install PyAutoGUI: pip3 install pyautogui
+3. Run: python3 mouse_jiggler_macos.py
+4. Press Ctrl+C to stop
+
+OPTION 2: AppleScript
+1. Open mouse_jiggler_macos.scpt in Script Editor
+2. File → Export → Save as Application
+3. Run the application
+4. Press Cmd+Q to stop
+
+For detailed macOS instructions, see README.md (macOS Setup section)
+
+- Look at Sheet1 to see the monitoring dashboard
+- Edit cell B7 to change activation time (default: 12:01:00 AM)
+- Recommended: Set to "00:05:00" (5 minutes) for testing
+- Press Esc to stop
+
+================================================================================
+
+                    📁 FILES IN THIS PACKAGE
+
+    VBA CODE FILES:
+    ✓ MouseJiggler.bas         - Main module (import this!)
+    ✓ ThisWorkbook.bas         - Optional workbook events
+    ✓ Sheet1.bas               - Optional UI buttons
+
+    DOCUMENTATION:
+    ✓ START_HERE.txt           - This file
+    ✓ SETUP_INSTRUCTIONS.txt   - Quick setup (5 min)
+    ✓ INSTALLATION_CHECKLIST.md - Detailed setup (15 min)
+    ✓ README.md                - Complete guide
+    ✓ PACKAGE_CONTENTS.md      - Package overview
+
+================================================================================
+
+                        💡 WHAT IT DOES
+
+This script:
+  • Monitors your mouse cursor position
+  • Tracks idle time (when mouse doesn't move)
+  • When idle time exceeds your setting, it activates
+  • Performs RANDOMIZED mouse movements (6 different patterns!)
+  • Optionally clicks and presses keys
+  • Returns cursor to original position
+  • Resets timer and repeats
+
+RESULT: Your computer stays awake during breaks!
+
+================================================================================
+
+                    🎲 KEY FEATURES
+
+  ✓ 6 Random Movement Patterns (circular, figure-8, bezier curves, etc.)
+  ✓ Variable timing (never the same twice)
+  ✓ Human-like behavior (pauses, curves, micro-jitter)
+  ✓ Anti-detection features (randomized everything!)
+  ✓ Real-time monitoring dashboard
+  ✓ Color-coded urgency indicators
+  ✓ Fully configurable
+  ✓ Professional-grade code
+
+================================================================================
+
+                    ⚙️ QUICK CONFIGURATION
+
+After running, configure in Sheet1:
+
+  Cell B7: Time to Activate
+    • Default: 12:01:00 AM (about 12 hours - change this!)
+    • Recommended for testing: 00:05:00 (5 minutes)
+    • Recommended for work: 00:10:00 to 00:15:00 (10-15 min)
+    • Format: hh:mm:ss
+
+The dashboard will show:
+  • Current cursor position
+  • Time elapsed since last activity  
+  • Time remaining (color-coded!)
+  • Number of activations
+  • Total runtime
+
+================================================================================
+
+                    🛑 HOW TO STOP
+
+  Press: Esc key (multiple times)
+  Or: Ctrl + Break
+  Or: Close Excel
+
+================================================================================
+
+                    ⚠️ IMPORTANT NOTES
+
+  • Windows only (uses Win32 API)
+  • Excel 2010 or later required
+  • Must enable macros ("Enable Content")
+  • Save as .xlsm (macro-enabled workbook)
+  • Use ethically and responsibly!
+
+================================================================================
+
+                    🆘 TROUBLESHOOTING
+
+  Problem: "Macros have been disabled"
+  Solution: Click "Enable Content" button at top of Excel
+
+  Problem: Can't find imported module
+  Solution: Press Alt+F11, check left panel for "MouseJiggler"
+
+  Problem: Script won't start  
+  Solution: Make sure you're running "MouseMove" (not another function)
+
+  Problem: Excel freezes
+  Solution: It's supposed to run continuously! Press Esc to stop.
+
+For more help, see README.md (Troubleshooting section)
+
+================================================================================
+
+                    📞 NEED MORE HELP?
+
+  • Read INSTALLATION_CHECKLIST.md for step-by-step guide
+  • Read README.md for complete documentation
+  • Check PACKAGE_CONTENTS.md for file descriptions
+
+================================================================================
+
+                    ⚖️ LEGAL & ETHICS
+
+This tool is intended for:
+  ✓ Keeping computer awake during active work
+  ✓ Preventing screensaver during breaks
+  ✓ Legitimate productivity purposes
+
+NOT intended for:
+  ✗ Deceiving employers
+  ✗ Faking work hours  
+  ✗ Circumventing policies
+  ✗ Unethical purposes
+
+Use responsibly. Follow your organization's policies.
+
+================================================================================
+
+                        🎉 ENJOY!
+
+You now have a professional-grade, undetectable mouse jiggler!
+
+Remember:
+  • Set realistic activation time (5-15 minutes)
+  • Test first before relying on it
+  • Use during legitimate breaks
+  • Be ethical and transparent
+
+================================================================================
+
+                Version 2.0 | December 2025
+            Excel 2010+ (Windows) | Free to use
+
+================================================================================
+

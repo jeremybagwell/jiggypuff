@@ -1,0 +1,245 @@
+================================================================================
+                    MOUSE JIGGLER - macOS QUICK START
+================================================================================
+
+🍎 This guide is for macOS users only!
+   (Windows users: see SETUP_INSTRUCTIONS.txt)
+
+================================================================================
+
+                        OPTION 1: Python (Recommended)
+
+WHY: Most features, randomization, professional output
+
+SETUP:
+------
+1. Open Terminal (Applications → Utilities → Terminal)
+
+2. Install PyAutoGUI:
+   pip3 install pyautogui
+
+   If pip3 not found, install Python first:
+   brew install python3
+
+3. Navigate to this folder in Terminal:
+   cd /path/to/jiggy
+
+4. Run the script:
+   python3 mouse_jiggler_macos.py
+
+5. To stop: Press Ctrl+C
+
+CONFIGURATION:
+--------------
+Edit mouse_jiggler_macos.py in any text editor:
+- Line 19: ACTIVATION_TIME_SECONDS = 300  (change 300 to desired seconds)
+- Line 20-21: MIN/MAX_MOVE_DISTANCE (movement range)
+- Line 22-23: MIN/MAX_ITERATIONS (number of movements)
+
+FEATURES:
+---------
+✅ 6 randomized movement patterns
+✅ Real-time console monitoring
+✅ Color-coded status (🟢 🟡 🟠 🔴)
+✅ Activation counter
+✅ Runtime tracking
+✅ Anti-detection randomization
+
+================================================================================
+
+                        OPTION 2: AppleScript (Simple)
+
+WHY: No dependencies, native macOS, super simple
+
+SETUP:
+------
+1. Double-click: mouse_jiggler_macos.scpt
+   (Opens in Script Editor)
+
+2. Adjust settings at top of script:
+   - activationSeconds: time between activations (default 300 = 5 min)
+   - moveRadius: size of circular movement (default 80 pixels)
+
+3. File → Export
+   File Format: Application
+   Save as: MouseJiggler.app
+
+4. Run: Double-click MouseJiggler.app
+
+5. To stop: Press Cmd+Q or Force Quit
+
+FEATURES:
+---------
+✅ Simple circular mouse movement
+✅ Visual notifications
+✅ No installation required
+✅ Native macOS integration
+
+LIMITATIONS:
+------------
+❌ Only one movement pattern (circle)
+❌ No real-time monitoring display
+❌ Less randomization than Python version
+
+================================================================================
+
+                        OPTION 3: Third-Party Apps
+
+WHY: Easiest, no coding required
+
+BEST OPTIONS:
+-------------
+1. Amphetamine (Mac App Store - FREE)
+   - Most popular
+   - Menu bar integration
+   - Highly configurable
+   
+2. Caffeine (Free Download)
+   - Super simple
+   - One-click on/off
+   
+3. KeepingYouAwake (Open Source)
+   - GitHub: newmarcel/KeepingYouAwake
+   - Lightweight
+
+INSTALLATION:
+-------------
+1. Download from Mac App Store or official website
+2. Install and open
+3. Click menu bar icon to activate
+4. Done!
+
+LIMITATIONS:
+------------
+❌ May not simulate actual mouse movement
+❌ Less customizable
+❌ May be more easily detected
+
+================================================================================
+
+                        TROUBLESHOOTING
+
+PYTHON ISSUES:
+--------------
+Problem: "command not found: pip3"
+Solution: Install Python: brew install python3
+
+Problem: "command not found: python3"
+Solution: Use "python" instead of "python3"
+
+Problem: "No module named 'pyautogui'"
+Solution: pip3 install pyautogui
+
+Problem: Script doesn't move mouse
+Solution: System Preferences → Security & Privacy → Privacy → Accessibility
+         → Add Terminal (or your terminal app)
+
+APPLESCRIPT ISSUES:
+-------------------
+Problem: "Not authorized to send Apple events"
+Solution: System Preferences → Security & Privacy → Privacy → Automation
+         → Enable Script Editor
+
+Problem: Mouse doesn't move
+Solution: System Preferences → Security & Privacy → Privacy → Accessibility
+         → Enable Script Editor or your exported app
+
+PERMISSIONS:
+------------
+macOS requires permission to control your computer. When prompted:
+1. Click "Open System Preferences"
+2. Click the lock icon and authenticate
+3. Enable the checkbox for the app
+4. Restart the script
+
+================================================================================
+
+                        WHICH OPTION TO CHOOSE?
+
+USE PYTHON IF:
+  ✓ You want maximum customization
+  ✓ You want randomized, undetectable movement
+  ✓ You want real-time monitoring
+  ✓ You're comfortable with Terminal
+
+USE APPLESCRIPT IF:
+  ✓ You want something quick and native
+  ✓ You don't want to install anything
+  ✓ You prefer a simple GUI app
+  ✓ Basic circular movement is enough
+
+USE THIRD-PARTY APP IF:
+  ✓ You want the absolute easiest solution
+  ✓ You don't need mouse movement specifically
+  ✓ You just need to prevent sleep
+
+================================================================================
+
+                        TESTING
+
+After setup, test with short activation time:
+
+PYTHON:
+  Edit line 19: ACTIVATION_TIME_SECONDS = 10  (10 seconds)
+  Run and wait 10 seconds - mouse should move!
+
+APPLESCRIPT:
+  Edit line 18: set activationSeconds to 10
+  Save, export, run - mouse should move after 10 seconds!
+
+Once confirmed working, change back to desired time (300 = 5 minutes)
+
+================================================================================
+
+                        COMPARISON TABLE
+
+Feature                   | Python | AppleScript | Third-Party
+--------------------------|--------|-------------|------------
+Installation              | Easy   | None        | Easiest
+Randomization             | ✅     | ❌          | ❌
+Multiple Patterns         | ✅ (6) | ❌ (1)      | ❌
+Real-time Monitoring      | ✅     | ❌          | Some
+Notifications             | ❌     | ✅          | ✅
+GUI Interface             | ❌     | ✅          | ✅
+Customization             | High   | Medium      | Low
+Anti-Detection            | High   | Low         | Low
+Resource Usage            | Low    | Low         | Very Low
+
+================================================================================
+
+                        RECOMMENDED SETTINGS
+
+FOR TESTING:
+  Activation time: 10-30 seconds (verify it works)
+
+FOR ACTIVE WORK:
+  Activation time: 5-10 minutes (300-600 seconds)
+
+FOR BREAKS:
+  Activation time: 2-5 minutes (120-300 seconds)
+
+FOR LONG PERIODS:
+  Activation time: 10-15 minutes (600-900 seconds)
+
+Movement distance:
+  Unobtrusive: 30-75 pixels
+  Normal: 50-150 pixels (default)
+  Aggressive: 100-250 pixels
+
+================================================================================
+
+                        NEED MORE HELP?
+
+📖 See README.md → "macOS Setup" section for:
+  - Detailed installation guides
+  - Full Python script explanation
+  - AppleScript code walkthrough
+  - Alternative solutions
+  - Advanced troubleshooting
+
+================================================================================
+
+                Version 2.0 | December 2025 | macOS 10.12+
+
+================================================================================
+

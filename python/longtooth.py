@@ -30,6 +30,9 @@ MAX_ITERATIONS = 8             # Maximum number of movement sequences
 CLICK_PROBABILITY = 0.7        # 70% chance to perform click
 MANUAL_MOVE_THRESHOLD = 20     # Pixels of movement to consider "manual" (increased sensitivity)
 
+# Auto-stop time (24-hour format "HH:MM" or None to disable)
+STOP_TIME = "17:00"            # Examples: "17:00" = 5PM, "09:30" = 9:30AM, None = disabled
+
 # Global state for interruption detection
 _activation_in_progress = False
 _activation_start_pos = None
@@ -37,6 +40,21 @@ _manual_interrupt = False
 _last_automated_pos = None
 _monitor_thread = None
 _monitor_stop = False
+
+# ============================================
+# TIME-BASED STOP DETECTION
+# ============================================
+
+def check_stop_time():
+    """Check if current time >= STOP_TIME. Returns True if should stop."""
+    if not STOP_TIME:
+        return False
+    try:
+        h, m = map(int, STOP_TIME.split(':'))
+        now = datetime.now()
+        return now.hour > h or (now.hour == h and now.minute >= m)
+    except:
+        return False
 
 # ============================================
 # INTERRUPTION DETECTION
@@ -303,7 +321,9 @@ def main():
     print(f"  Movement range: {MIN_MOVE_DISTANCE}-{MAX_MOVE_DISTANCE} pixels")
     print(f"  Sequences per activation: {MIN_ITERATIONS}-{MAX_ITERATIONS}")
     print(f"  Manual movement threshold: {MANUAL_MOVE_THRESHOLD} pixels")
-    print(f"  Press Ctrl+C to stop")
+    if STOP_TIME:
+        print(f"  Auto-stop time: {STOP_TIME}")
+    print(f"  Press Ctrl+C to stop manually")
     print("=" * 60)
     
     # Start background movement monitor
@@ -330,6 +350,12 @@ def main():
     try:
         while True:
             time.sleep(1)
+            
+            # Check if we've reached the stop time
+            if check_stop_time():
+                print(f"\n⏰ Auto-stop time reached: {STOP_TIME}")
+                break
+            
             current_position = pyautogui.position()
             
             # Check if mouse moved manually
